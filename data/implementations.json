@@ -890,5 +890,33 @@
       "working": true
     },
     "audits": []
+  },
+  {
+    "name": "fast-paseto",
+    "url": "https://github.com/CodingCogs-OSS/Fast-Paseto",
+    "authors": [
+      {
+        "name": "Coding Cogs",
+        "homepage": "https://codingcogs.org/"
+      }
+    ],
+    "language": "Python",
+    "features": {
+      "v1.local": false,
+      "v1.public": false,
+      "v2.local": true,
+      "v2.public": true,
+      "v3.local": true,
+      "v3.public": true,
+      "v4.local": true,
+      "v4.public": true,
+      "paserk": true
+    },
+    "extra": {
+      "test-vectors-exist": true,
+      "test-vectors-pass": true,
+      "working": true
+    },
+    "audits": []
   }
 ]
