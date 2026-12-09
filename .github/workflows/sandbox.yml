@@ -1,0 +1,25 @@
+name: Token sandbox
+
+on:
+  push:
+    paths: [sandbox/**, public/sandbox/**, .github/workflows/sandbox.yml]
+  pull_request:
+    paths: [sandbox/**, public/sandbox/**, .github/workflows/sandbox.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: sandbox
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - run: npm run verify

@@ -1,18 +1,28 @@
-version: '2'
-
+# Builds the token sandbox and runs the site at http://localhost:8080, for
+# development. Install the PHP packages with Composer first.
 volumes:
     logs:
         driver: local
 
 services:
     slim:
-        image: php:7-alpine
+        image: php:7.4-alpine
         working_dir: /var/www
-        command: php -S 0.0.0.0:8080 -t public index.php
+        command: php -S 0.0.0.0:8080 -t public public/index.php
         environment:
             docker: "true"
         ports:
-            - 8080:8080
+            - 127.0.0.1:8080:8080
         volumes:
             - .:/var/www
             - logs:/var/www/logs
+        depends_on:
+            sandbox:
+                condition: service_completed_successfully
+
+    sandbox:
+        image: node:24-alpine
+        working_dir: /app/sandbox
+        command: npm run build
+        volumes:
+            - .:/app

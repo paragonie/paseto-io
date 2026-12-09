@@ -1,8 +1,109 @@
 {% extends "base.twig" %}
 
-{% set YES = "<i class=\"fa fa-check\" style=\"color: green;\" title=\"YES\"></i>" %}
-{% set NO = "<i class=\"fa fa-close\" style=\"color: red;\" title=\"NO\"></i>" %}
+{% block title %}PASETO Token Sandbox{% endblock %}
+
+{% block headcss %}
+    {{ parent() }}
+    <link rel="stylesheet" href="/sandbox/sandbox.css?v={{ version }}">
+{% endblock %}
 
 {% block main %}
+    <h1>Token Sandbox</h1>
 
+    <p>
+        Paste a PASETO token to read it, or edit its contents to make a new one. Everything happens in your browser: tokens and keys
+        aren't sent anywhere or saved. Even so, <strong>don't paste keys you use in
+        production</strong> into any website.
+    </p>
+
+    {% if version %}
+        <noscript>
+            <div class="alert alert-warning">The sandbox needs JavaScript.</div>
+        </noscript>
+    {% else %}
+        <div class="alert alert-warning">The sandbox hasn't been built yet. See <code>sandbox/README.md</code>.</div>
+    {% endif %}
+
+    <div id="sandbox" class="row d-none">
+        <div class="col-lg-6">
+            <div class="form-group">
+                <div class="label-row">
+                    <label for="token">Token <span class="text-muted" id="token-length"></span></label>
+                    <button type="button" class="btn btn-sm btn-outline-secondary" id="copy-token" data-copy="token">Copy</button>
+                </div>
+                <div id="token-box">
+                    <div id="token-colors" class="form-control" aria-hidden="true"></div>
+                    <textarea id="token" class="form-control" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Paste a token: v4.local.…"></textarea>
+                </div>
+                <small class="form-text">
+                    <span class="token-header">Version and purpose</span> ·
+                    <span class="token-body">payload</span> ·
+                    <span class="token-footer">footer</span>
+                </small>
+            </div>
+            <div id="status-box">
+                <div id="status" role="status"></div>
+                <button type="button" class="btn btn-sm btn-outline-dark" id="undo">Undo changes</button>
+            </div>
+            <div class="form-group" id="public-key-group">
+                <div class="label-row">
+                    <label for="public-key">Public key <span class="text-muted">(to verify)</span></label>
+                    <button type="button" class="btn btn-sm btn-outline-secondary" data-copy="public-key">Copy</button>
+                </div>
+                <textarea id="public-key" class="form-control" rows="3" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
+            </div>
+            <div class="form-group">
+                <div class="label-row">
+                    <label for="key"><span id="key-label">Key</span> <span class="text-muted" id="key-hint"></span></label>
+                    <button type="button" class="btn btn-sm btn-outline-secondary" id="new-key">New key</button>
+                </div>
+                <textarea id="key" class="form-control" rows="3" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="key-help"></textarea>
+                <small id="key-help" class="form-text text-muted">Keys can be <a href="https://github.com/paseto-standard/paserk">PASERK</a> strings, such as <code>k4.local.…</code>, or hex.</small>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="form-row">
+                <div class="form-group col-6">
+                    <label for="version">Version</label>
+                    <select id="version" class="form-control" autocomplete="off">
+                        <option value="v3">v3</option>
+                        <option value="v4" selected>v4</option>
+                        <option value="v5">v5 (post-quantum)</option>
+                        <option value="v6">v6 (post-quantum)</option>
+                    </select>
+                </div>
+                <div class="form-group col-6">
+                    <label for="purpose">Purpose</label>
+                    <select id="purpose" class="form-control" autocomplete="off">
+                        <option value="local" selected>local (encrypted)</option>
+                        <option value="public">public (signed)</option>
+                    </select>
+                </div>
+            </div>
+            <p class="small text-muted">
+                <span id="algorithm"></span>.
+                <span id="new-version">v5 and v6 were released in December 2026, so few libraries support them yet.</span>
+            </p>
+            <div class="form-group">
+                <label for="claims">Claims <span id="claims-badge"></span></label>
+                <textarea id="claims" class="form-control" rows="10" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
+            </div>
+            <div class="form-group">
+                <label for="footer">Footer <span class="text-muted">(optional, never encrypted)</span> <span id="footer-badge"></span></label>
+                <textarea id="footer" class="form-control" rows="2" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
+            </div>
+            <div class="form-group">
+                <label for="implicit">Implicit assertion <span class="text-muted">(optional)</span></label>
+                <textarea id="implicit" class="form-control" rows="1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="implicit-help"></textarea>
+                <small id="implicit-help" class="form-text text-muted">Extra data that's authenticated but not in the token. It must match exactly.</small>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+{# No third-party scripts on this page: people paste keys into it. #}
+{% block bottomjs %}
+    {% if version %}
+        <script src="/sandbox/sandbox.js?v={{ version }}"></script>
+    {% endif %}
 {% endblock %}

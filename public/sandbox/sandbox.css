@@ -1,0 +1,68 @@
+#sandbox {
+    margin-bottom: 2rem;
+}
+#sandbox textarea,
+#token-colors {
+    font-family: SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    font-size: 0.875rem;
+    word-break: break-all;
+}
+#sandbox .label-row {
+    align-items: center;
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+}
+#sandbox .label-row > label {
+    margin-bottom: 0;
+}
+#sandbox .token-header {
+    color: #a3123a;
+}
+#sandbox .token-body {
+    color: #0b4f9e;
+}
+#sandbox .token-footer {
+    color: #1b6e34;
+}
+
+/* The token's text is transparent, over a copy of it in color. Both need the
+   same size, font and scrollbar so that they line up. */
+#token-box {
+    height: 14rem;
+    position: relative;
+}
+#token-box > * {
+    height: 100%;
+    left: 0;
+    overflow-y: scroll;
+    overflow-wrap: break-word;
+    position: absolute;
+    resize: none;
+    top: 0;
+    white-space: pre-wrap;
+    width: 100%;
+}
+#token {
+    background-color: transparent;
+    caret-color: #212529;
+    color: transparent;
+}
+#token::selection {
+    background-color: rgba(0, 123, 255, 0.3);
+    color: transparent;
+}
+#token-box.stale #token-colors {
+    opacity: 0.4;
+}
+#status-box #undo {
+    margin-top: 0.5rem;
+}
+@media (forced-colors: active) {
+    #token {
+        color: CanvasText;
+    }
+    #token-colors {
+        visibility: hidden;
+    }
+}
