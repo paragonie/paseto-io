@@ -3,3 +3,5 @@
 /logs/*
 !/logs/README.md
 /composer.lock
+/sandbox/node_modules/
+/public/sandbox/sandbox.js

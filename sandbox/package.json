@@ -1,0 +1,18 @@
+{
+  "name": "paseto-io-sandbox",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "build": "npm ci --ignore-scripts && esbuild src/app.js --bundle --log-level=warning --target=es2020 --outfile=../public/sandbox/sandbox.js",
+    "test": "node --test test/*.test.js",
+    "verify": "npm ci --ignore-scripts && npm audit signatures && npm test && npm run build"
+  },
+  "devDependencies": {
+    "@noble/ciphers": "2.4.0",
+    "@noble/curves": "2.4.0",
+    "@noble/hashes": "2.4.0",
+    "@noble/post-quantum": "0.7.1",
+    "esbuild": "0.28.2"
+  }
+}
