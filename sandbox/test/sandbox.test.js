@@ -2,12 +2,13 @@ import assert from 'node:assert/strict'
 import { createCipheriv } from 'node:crypto'
 import { test } from 'node:test'
 import { ctr } from '@noble/ciphers/aes.js'
+import { p384 } from '@noble/curves/nist.js'
 import { bytesToHex } from '@noble/hashes/utils.js'
 import { utf8 } from '../src/bytes.js'
 import { createToken } from '../src/create.js'
 import { duplicateKey, minify, parseObject, pretty } from '../src/json.js'
 import { parseKey, toPaserk } from '../src/keys.js'
-import { encrypt, generateKey, getPublicKey, sign, verify } from '../src/paseto.js'
+import { encrypt, generateKey, getPublicKey, parse, sign, verify } from '../src/paseto.js'
 import { readToken, timeProblems } from '../src/read.js'
 
 const VERSIONS = ['v3', 'v4', 'v5', 'v6']
@@ -147,6 +148,15 @@ test('a different signature algorithm is never used', () => {
   const t = example('v4', 'public')
   assert.throws(() => verify('v6', new Uint8Array(1312), t.token), /v4\.public token, not v6/)
   assert.throws(() => sign('v6', new Uint8Array(64), utf8('{}')), /32 bytes/)
+})
+
+test('v3.public signatures have a low s', () => {
+  const secret = generateKey('v3', 'public')
+  for (let i = 0; i < 32; i++) {
+    const { body } = parse(sign('v3', secret, utf8(`{"n":${i}}`)))
+    const s = BigInt(`0x${bytesToHex(body.slice(-48))}`)
+    assert.ok(s <= p384.Point.Fn.ORDER / 2n)
+  }
 })
 
 test('the AES-CTR counter is 128 bits and wraps, as Common.md requires', () => {

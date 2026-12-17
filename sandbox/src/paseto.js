@@ -54,13 +54,15 @@ const xchachaBlake = {
 // -- public --------------------------------------------------------------------
 
 // Deterministic (RFC 6979). Public keys are compressed, and signatures are r || s.
+// Signatures always have a low s, because the PHP library rejects a high one. Some
+// other libraries make those, so they can still be read here.
 const ecdsaP384 = {
   name: 'ECDSA P-384',
   signatureSize: 96,
   signsPublicKey: true,
   generate: () => p384.utils.randomSecretKey(),
   getPublicKey: (secret) => p384.getPublicKey(secret, true),
-  sign: (m2, sk) => p384.sign(m2, sk, { lowS: false }),
+  sign: (m2, sk) => p384.sign(m2, sk, { lowS: true }),
   verify: (sig, m2, pk) => p384.verify(sig, m2, pk, { lowS: false }),
 }
 
