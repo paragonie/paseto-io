@@ -1,16 +1,13 @@
 <?php
 use ParagonIE\PasetoWeb\Handlers\{
     Demo,
-    HomePage,
-    RFCViewer
+    HomePage
 };
-use Slim\Http\Request;
-use Slim\Http\Response;
 
 // Routes
 
 /** @var \Slim\App $app */
-$app->get('/rfc/[{slug}]', RFCViewer::class);
+$app->redirect('/rfc[/{path:.*}]', '/', 301);
 $app->any('/demo', Demo::class);
 $app->get('/', HomePage::class);
 $app->get('', HomePage::class);
