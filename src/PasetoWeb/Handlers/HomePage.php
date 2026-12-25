@@ -36,14 +36,18 @@ class HomePage
                    <=>
                \preg_replace('/[^0-9A-Za-z]/', '', $b['language']);
         });
+        $vars['postQuantumImpls'] = [];
         $vars['modernImpls'] = [];
         $vars['legacyImpls'] = [];
         foreach ($implementations as $impl) {
             if ($impl['features']['v1.local'] || $impl['features']['v1.public'] || $impl['features']['v2.local'] || $impl['features']['v2.public']) {
-                array_push($vars['legacyImpls'], $impl);
+                $vars['legacyImpls'][] = $impl;
             }
             if ($impl['features']['v3.local'] || $impl['features']['v3.public'] || $impl['features']['v4.local'] || $impl['features']['v4.public']) {
-                array_push($vars['modernImpls'], $impl);
+                $vars['modernImpls'][] = $impl;
+            }
+            if ($impl['features']['v5.local'] || $impl['features']['v5.public'] || $impl['features']['v6.local'] || $impl['features']['v6.public']) {
+                $vars['postQuantumImpls'][] = $impl;
             }
         }
         Locator::getTwig()->display('index.twig', $vars);
