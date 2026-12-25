@@ -3,5 +3,10 @@
 /logs/*
 !/logs/README.md
 /composer.lock
+/composer.phar
 /sandbox/node_modules/
 /public/sandbox/sandbox.js
+/.*
+!/.github
+!/.gitignore
+!/.gitattributes

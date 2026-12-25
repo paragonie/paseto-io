@@ -1,29 +1,33 @@
 <?php
+use ParagonIE\PasetoWeb\Locator;
+use Slim\Container;
+
 // DIC configuration
 /** @var \Slim\App $app */
-/** @var \Slim\Container $container */
+/** @var Container $container */
+
 $container = $app->getContainer();
 
-$container['twig'] = function (\Slim\Container $c): Twig_Environment {
+$container['twig'] = function (Container $c): Twig\Environment {
     $settings = $c->get('settings')['twig'];
-    $twigEnv = new Twig_Environment($settings['loader']);
+    $twigEnv = new Twig\Environment($settings['loader']);
 
     foreach ($settings['filters'] as $name => $func) {
-        if ($func instanceof Twig_Filter) {
+        if ($func instanceof Twig\TwigFilter) {
             $twigEnv->addFilter($func);
         } elseif (is_callable($func)) {
             $twigEnv->addFilter(
-                new Twig_Filter($name, $func)
+                new Twig\TwigFilter($name, $func)
             );
         }
     }
 
     foreach ($settings['functions'] as $name => $func) {
-        if ($func instanceof Twig_Function) {
+        if ($func instanceof Twig\TwigFunction) {
             $twigEnv->addFunction($func);
         } elseif (is_callable($func)) {
             $twigEnv->addFunction(
-                new Twig_SimpleFunction($name, $func)
+                new Twig\TwigFunction($name, $func)
             );
         }
     }
@@ -34,11 +38,11 @@ $container['twig'] = function (\Slim\Container $c): Twig_Environment {
 
     return $twigEnv;
 };
-\ParagonIE\PasetoWeb\Locator::setTwig($container['twig']);
+Locator::setTwig($container['twig']);
 
 // monolog
 $container['logger'] = function ($c) {
-    /** @var \Slim\Container $c */
+    /** @var Container $c */
     $settings = $c->get('settings')['logger'];
     $logger = new Monolog\Logger($settings['name']);
     $logger->pushProcessor(new Monolog\Processor\UidProcessor());
