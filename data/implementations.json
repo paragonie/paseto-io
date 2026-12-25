@@ -20,6 +20,10 @@
       "v3.public": true,
       "v4.local": true,
       "v4.public": true,
+      "v5.local": true,
+      "v5.public": true,
+      "v6.local": true,
+      "v6.public": true,
       "paserk": "via <a href='https://github.com/paragonie/paserk-php'>paserk-php</a>"
     },
     "extra": {
@@ -49,6 +53,10 @@
       "v3.public": true,
       "v4.local": true,
       "v4.public": true,
+      "v5.local": true,
+      "v5.public": true,
+      "v6.local": true,
+      "v6.public": true,
       "paserk": true
     },
     "extra": {
@@ -78,6 +86,10 @@
       "v3.public": false,
       "v4.local": true,
       "v4.public": true,
+      "v5.local": false,
+      "v5.public": false,
+      "v6.local": false,
+      "v6.public": false,
       "paserk": true
     },
     "extra": {
@@ -106,7 +118,11 @@
       "v3.local": true,
       "v3.public": true,
       "v4.local": true,
-      "v4.public": true
+      "v4.public": true,
+      "v5.local": false,
+      "v5.public": false,
+      "v6.local": false,
+      "v6.public": false
     },
     "extra": {
       "test-vectors-exist": true,
@@ -135,7 +151,11 @@
       "v3.local": false,
       "v3.public": false,
       "v4.local": false,
-      "v4.public": false
+      "v4.public": false,
+      "v5.local": false,
+      "v5.public": false,
+      "v6.local": false,
+      "v6.public": false
     },
     "extra": {
       "test-vectors-exist": null,
@@ -165,6 +185,10 @@
       "v3.public": true,
       "v4.local": true,
       "v4.public": true,
+      "v5.local": true,
+      "v5.public": true,
+      "v6.local": true,
+      "v6.public": true,
       "paserk": true
     },
     "extra": {
@@ -195,6 +219,10 @@
       "v3.public": true,
       "v4.local": true,
       "v4.public": true,
+      "v5.local": false,
+      "v5.public": false,
+      "v6.local": false,
+      "v6.public": false,
       "paserk": true
     },
     "extra": {
@@ -223,7 +251,11 @@
       "v3.local": false,
       "v3.public": false,
       "v4.local": false,
-      "v4.public": false
+      "v4.public": false,
+      "v5.local": false,
+      "v5.public": false,
+      "v6.local": false,
+      "v6.public": false
     },
     "extra": {
       "test-vectors-exist": null,
@@ -252,6 +284,10 @@
       "v3.public": true,
       "v4.local": true,
       "v4.public": true,
+      "v5.local": false,
+      "v5.public": false,
+      "v6.local": false,
+      "v6.public": false,
       "paserk": true
     },
     "extra": {
@@ -280,7 +316,11 @@
       "v3.local": false,
       "v3.public": false,
       "v4.local": false,
-      "v4.public": false
+      "v4.public": false,
+      "v5.local": false,
+      "v5.public": false,
+      "v6.local": false,
+      "v6.public": false
     },
     "extra": {
       "test-vectors-exist": true,
@@ -309,6 +349,10 @@
       "v3.public": true,
       "v4.local": false,
       "v4.public": true,
+      "v5.local": false,
+      "v5.public": false,
+      "v6.local": false,
+      "v6.public": false,
       "paserk": true
     },
     "extra": {
@@ -337,7 +381,11 @@
       "v3.local": false,
       "v3.public": false,
       "v4.local": false,
-      "v4.public": false
+      "v4.public": false,
+      "v5.local": false,
+      "v5.public": false,
+      "v6.local": false,
+      "v6.public": false
     },
     "extra": {
       "test-vectors-exist": true,
@@ -365,7 +413,11 @@
       "v3.local": false,
       "v3.public": false,
       "v4.local": false,
-      "v4.public": false
+      "v4.public": false,
+      "v5.local": false,
+      "v5.public": false,
+      "v6.local": false,
+      "v6.public": false
     },
     "extra": {
       "test-vectors-exist": true,
@@ -394,6 +446,10 @@
       "v3.public": true,
       "v4.local": true,
       "v4.public": true,
+      "v5.local": false,
+      "v5.public": false,
+      "v6.local": false,
+      "v6.public": false,
       "paserk": true
     },
     "extra": {
@@ -422,7 +478,11 @@
       "v3.local": true,
       "v3.public": true,
       "v4.local": true,
-      "v4.public": true
+      "v4.public": true,
+      "v5.local": false,
+      "v5.public": false,
+      "v6.local": false,
+      "v6.public": false
     },
     "extra": {
       "test-vectors-exist": true,
@@ -450,7 +510,11 @@
       "v3.local": false,
       "v3.public": false,
       "v4.local": false,
-      "v4.public": false
+      "v4.public": false,
+      "v5.local": false,
+      "v5.public": false,
+      "v6.local": false,
+      "v6.public": false
     },
     "extra": {
       "test-vectors-exist": true,
@@ -478,7 +542,11 @@
       "v3.local": true,
       "v3.public": false,
       "v4.local": true,
-      "v4.public": true
+      "v4.public": true,
+      "v5.local": false,
+      "v5.public": false,
+      "v6.local": false,
+      "v6.public": false
     },
     "extra": {
       "test-vectors-exist": null,
@@ -506,7 +574,11 @@
       "v3.local": false,
       "v3.public": false,
       "v4.local": false,
-      "v4.public": false
+      "v4.public": false,
+      "v5.local": false,
+      "v5.public": false,
+      "v6.local": false,
+      "v6.public": false
     },
     "extra": {
       "test-vectors-exist": true,
@@ -534,7 +606,11 @@
       "v3.local": false,
       "v3.public": false,
       "v4.local": false,
-      "v4.public": false
+      "v4.public": false,
+      "v5.local": false,
+      "v5.public": false,
+      "v6.local": false,
+      "v6.public": false
     },
     "extra": {
       "test-vectors-exist": true,
@@ -566,7 +642,11 @@
       "v3.local": false,
       "v3.public": false,
       "v4.local": false,
-      "v4.public": false
+      "v4.public": false,
+      "v5.local": false,
+      "v5.public": false,
+      "v6.local": false,
+      "v6.public": false
     },
     "extra": {
       "test-vectors-exist": true,
@@ -594,7 +674,11 @@
       "v3.local": false,
       "v3.public": false,
       "v4.local": false,
-      "v4.public": false
+      "v4.public": false,
+      "v5.local": false,
+      "v5.public": false,
+      "v6.local": false,
+      "v6.public": false
     },
     "extra": {
       "test-vectors-exist": true,
@@ -622,7 +706,11 @@
       "v3.local": false,
       "v3.public": false,
       "v4.local": false,
-      "v4.public": false
+      "v4.public": false,
+      "v5.local": false,
+      "v5.public": false,
+      "v6.local": false,
+      "v6.public": false
     },
     "extra": {
       "test-vectors-exist": true,
@@ -652,6 +740,10 @@
       "v3.public": true,
       "v4.local": true,
       "v4.public": true,
+      "v5.local": false,
+      "v5.public": false,
+      "v6.local": false,
+      "v6.public": false,
       "paserk": true
     },
     "extra": {
@@ -680,7 +772,11 @@
       "v3.local": true,
       "v3.public": true,
       "v4.local": true,
-      "v4.public": true
+      "v4.public": true,
+      "v5.local": false,
+      "v5.public": false,
+      "v6.local": false,
+      "v6.public": false
     },
     "extra": {
       "test-vectors-exist": true,
@@ -709,6 +805,10 @@
       "v3.public": true,
       "v4.local": true,
       "v4.public": true,
+      "v5.local": false,
+      "v5.public": false,
+      "v6.local": false,
+      "v6.public": false,
       "paserk": true
     },
     "extra": {
@@ -738,6 +838,10 @@
       "v3.public": false,
       "v4.local": true,
       "v4.public": true,
+      "v5.local": false,
+      "v5.public": false,
+      "v6.local": false,
+      "v6.public": false,
       "paserk": true
     },
     "extra": {
@@ -767,6 +871,10 @@
       "v3.public": true,
       "v4.local": true,
       "v4.public": true,
+      "v5.local": false,
+      "v5.public": false,
+      "v6.local": false,
+      "v6.public": false,
       "paserk": false
     },
     "extra": {
@@ -796,6 +904,10 @@
       "v3.public": false,
       "v4.local": true,
       "v4.public": true,
+      "v5.local": false,
+      "v5.public": false,
+      "v6.local": false,
+      "v6.public": false,
       "paserk": true
     },
     "extra": {
@@ -826,6 +938,10 @@
       "v3.public": true,
       "v4.local": true,
       "v4.public": true,
+      "v5.local": false,
+      "v5.public": false,
+      "v6.local": false,
+      "v6.public": false,
       "paserk": true
     },
     "extra": {
@@ -855,6 +971,10 @@
       "v3.public": true,
       "v4.local": true,
       "v4.public": true,
+      "v5.local": false,
+      "v5.public": false,
+      "v6.local": false,
+      "v6.public": false,
       "paserk": true
     },
     "extra": {
@@ -883,6 +1003,10 @@
       "v3.public": true,
       "v4.local": true,
       "v4.public": true,
+      "v5.local": false,
+      "v5.public": false,
+      "v6.local": false,
+      "v6.public": false,
       "paserk": false
     },
     "extra": {
@@ -911,6 +1035,10 @@
       "v3.public": true,
       "v4.local": true,
       "v4.public": true,
+      "v5.local": false,
+      "v5.public": false,
+      "v6.local": false,
+      "v6.public": false,
       "paserk": true
     },
     "extra": {
