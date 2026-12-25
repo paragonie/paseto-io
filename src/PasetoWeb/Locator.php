@@ -2,6 +2,8 @@
 declare(strict_types=1);
 namespace ParagonIE\PasetoWeb;
 
+use Twig\Environment;
+
 /**
  * Class Locator
  * @package ParagonIE\PasetoWeb
@@ -9,20 +11,20 @@ namespace ParagonIE\PasetoWeb;
 class Locator
 {
     /**
-     * @var \Twig_Environment $twig
+     * @var Environment $twig
      */
     protected static $twig;
 
     /**
-     * @param \Twig_Environment $twig
+     * @param Environment $twig
      * @return void
      */
-    public static function setTwig(\Twig_Environment $twig)
+    public static function setTwig(Environment $twig): void
     {
         self::$twig = $twig;
     }
 
-    public static function getTwig(): \Twig_Environment
+    public static function getTwig(): Environment
     {
         return self::$twig;
     }

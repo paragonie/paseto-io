@@ -1,0 +1,94 @@
+<h2 id="what-is-paseto">What is PASETO?</h2>
+<p>
+    PASETO is a specification for applications to share signed or encrypted JSON claims securely.
+</p>
+<p>
+    PASETO tokens come in two flavors (one for each <span class="part-purpose">purpose</span>):
+    <strong>local</strong> or <strong>public</strong>.
+</p>
+
+{% set examples = {
+    local: {
+        plain: 'kgHLeJgja7jVOf53xtne3LxslDErsp1Gl8KW6sOcjau0zYn8PJDwGUZXhGry8o2WfdnhQ2chS8XDUeSudnrtQEj4KEokUhlyjP5H5tPiuQ',
+        body: 'arq-q6EoZZFuRVJjQ9Z9OJK3Og0Hmd7ggz18F7qeaUsBdwIw8TzLyHxd05-s7Ye48qAptHf39nH6x0KAxBbuREXPN5sV8eVhtuuNsT9FTg',
+        footer: 'eyJraWQiOiIxIn0'
+    },
+    public: {
+        plain: 'eyJzdWIiOiJhbGljZSJ9wPBOjr3a94bGF1B2eEFx9FA8F-6hu3IjIeSwRtvUL19qudhpHi7Q_IOI9CFWhUhK7WFrvA9b5v5kL5jlykqdAg',
+        body: 'eyJzdWIiOiJhbGljZSJ9u6q8hVf31jq1k9-qYqJEM1KNDMtvHWfW_MPsxSpzqm22MClpuZ4Xg52h23WDU92LQgQtL0QAQTE5Sd91ePtdCQ',
+        footer: 'eyJraWQiOiIyIn0'
+    }
+} %}
+
+<fieldset class="token-guide">
+    <legend class="sr-only">Explore the parts of a PASETO token</legend>
+    <input class="sr-only" type="radio" name="purpose" id="token-local" checked>
+    <label for="token-local"><i class="fa fa-lock" aria-hidden="true"></i> Local</label>
+    <input class="sr-only" type="radio" name="purpose" id="token-public">
+    <label for="token-public"><i class="fa fa-pencil" aria-hidden="true"></i> Public</label>
+
+    <input class="sr-only" type="radio" name="format" id="token-full" checked>
+    <label for="token-full">With footer</label>
+    <input class="sr-only" type="radio" name="format" id="token-plain">
+    <label for="token-plain">Without footer</label>
+    <input class="sr-only" type="radio" name="format" id="token-opaque">
+    <label for="token-opaque">Opaque</label>
+
+    <figure class="w-100">
+        <div class="token-art">
+            {% include "components/token.svg.twig" %}
+            <details>
+                <summary>Full token</summary>
+                {% for purpose, example in examples %}
+                    <code class="for-{{ purpose }}">
+                        <span class="with-header"><span class="part-version">v4</span>.<span class="part-purpose">{{ purpose }}</span>.</span><span
+                            class="part-payload"><span class="without-footer">{{ example.plain }}</span><span class="with-footer">{{ example.body }}</span></span><span
+                            class="with-footer">.<span class="part-footer">{{ example.footer }}</span></span>
+                    </code>
+                {% endfor %}
+            </details>
+        </div>
+        <figcaption aria-live="polite">
+            <p class="without-header">
+                <a href="https://github.com/paseto-standard/paseto-spec/blob/master/docs/README.md#token-opacity">Opaque tokens</a>
+                omit the <strong class="part-version">version</strong> and <strong class="part-purpose">purpose</strong>
+                from the token string. To use this format, users must explicitly opt into opacity and configure a
+                keyring that contains the allowed key materials. The receiver uses the <strong class="part-footer">footer</strong>
+                to select a key, which (in turn) decides the metadata.
+                <span class="for-public">The signed claims remain readable.</span>
+            </p>
+            <div class="row">
+                <div class="col-md-6 col-lg-3">
+                    <strong class="part-version">Version</strong>
+                    <p class="for-local">Version 4 (<code>v4</code>) uses XChaCha20 and BLAKE2b for local tokens.</p>
+                    <p class="for-public">Version 4 (<code>v4</code>) uses Ed25519 signatures for public tokens.</p>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <strong class="part-purpose">Purpose</strong>
+                    <p class="for-local">Anyone who holds the shared key can create, authenticate and decrypt <code>local</code> tokens.</p>
+                    <p class="for-public">The issuer signs <code>public</code> tokens with a secret key. The public key lets others verify them.</p>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <strong class="part-payload">Payload</strong>
+                    <p class="for-local">This field contains a random nonce, the encrypted claims <code>{"sub":"alice"}</code> and an authentication tag.</p>
+                    <p class="for-public">Anyone can read the claims <code>{"sub":"alice"}</code>. The signature follows them in the same field.</p>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <strong class="part-footer">Footer</strong>
+                    <p class="with-footer">This <span class="with-header">optional</span><span class="without-header">required</span>
+                        field carries a key ID, <code class="for-local">{"kid":"1"}</code><code class="for-public">{"kid":"2"}</code>.
+                        The footer is readable and authenticated.</p>
+                    <p class="without-footer">The footer is optional here. When you leave it out, the token ends after the payload.</p>
+                </div>
+            </div>
+        </figcaption>
+    </figure>
+</fieldset>
+
+<p>
+    Regardless of configuration, periods (<code>.</code>) separate the fields.
+    The payload and footer are <a href="https://www.rfc-editor.org/info/rfc4648/#section-5">base64url-encoded</a>.
+</p>
+<div class="demo-promotion">
+    <a href="/demo">Try creating a token in the sandbox.</a>
+</div>

@@ -39,3 +39,191 @@
 .enterprise tr:nth-child(odd) {
     background-color: rgba(0, 204, 255, 0.05);
 }
+
+.acronym-expansion {
+    color: #55616d;
+    font-size: 1.125rem;
+    text-wrap: balance;
+}
+.acronym-expansion b {
+    color: #212529;
+    font-weight: 700;
+}
+
+.token-guide .part-version { color: #7043bf; }
+.token-guide .part-purpose { color: #155fbe; }
+.token-guide .part-payload { color: #087258; }
+.token-guide .part-footer { color: #b1460d; }
+
+.token-guide {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+}
+.token-guide label {
+    color: #495057;
+    cursor: pointer;
+    font-weight: 500;
+    margin: 0;
+    padding: .5rem 1rem;
+    text-align: center;
+}
+.token-guide label:hover {
+    background: #f1f4f8;
+}
+.token-guide [name="purpose"] + label {
+    border-bottom: 3px solid transparent;
+    padding-block: .8rem;
+}
+.token-guide label i {
+    margin-right: .25rem;
+}
+.token-guide [name="purpose"]:checked + label {
+    border-color: currentColor;
+    color: #0056b3;
+}
+.token-guide [name="format"] + label {
+    border: 1px solid #ced4da;
+    font-size: .9rem;
+    padding: .4rem .8rem;
+}
+#token-full + label {
+    margin-left: auto;
+    border-radius: .25rem 0 0 .25rem;
+}
+#token-plain + label { margin-inline: -1px; }
+#token-opaque + label { border-radius: 0 .25rem .25rem 0; }
+.token-guide [name="format"]:checked + label {
+    background: #343a40;
+    border-color: #343a40;
+    color: white;
+    z-index: 1;
+}
+.token-guide input:focus-visible + label {
+    outline: 3px solid #007bff;
+    outline-offset: 2px;
+}
+
+/* Native radios keep the diagram, full token and caption in sync without JS. */
+#token-local:checked ~ figure .for-public,
+#token-public:checked ~ figure .for-local,
+#token-plain:checked ~ figure .with-footer,
+#token-plain:not(:checked) ~ figure .without-footer,
+#token-opaque:checked ~ figure .with-header,
+#token-opaque:not(:checked) ~ figure .without-header {
+    display: none;
+}
+.token-art {
+    background: radial-gradient(#dbe3ec .9px, transparent 1px) center / 16px 16px #f7f9fb;
+    border: 1px solid #dee2e6;
+    margin-bottom: 1rem;
+    padding: 0 1rem .75rem;
+}
+.token-art summary {
+    background: #f7f9fb;
+    cursor: pointer;
+    margin: auto;
+    padding: .125rem .4rem;
+    width: fit-content;
+}
+.token-art code {
+    background: white;
+    border: 1px solid #dee2e6;
+    color: #343a40;
+    display: block;
+    margin-top: .75rem;
+    padding: .75rem;
+    word-break: break-all;
+}
+.token-guide figcaption code { color: inherit; }
+.token-guide figcaption .row p { margin: .25rem 0 0; }
+.token-guide figcaption .row { row-gap: .75rem; }
+
+.token-diagram {
+    display: block;
+    fill: currentColor;
+    width: 100%;
+}
+.token-diagram.narrow { display: none; }
+.token-diagram .separator { fill: #455b73; }
+.token-block {
+    fill: white;
+    filter: drop-shadow(0 5px 2px #142a4815);
+}
+.token-block rect { fill: color-mix(in srgb, currentColor 9%, white); }
+.token-block .top { fill: color-mix(in srgb, currentColor 22%, white); }
+.token-block .end { fill: color-mix(in srgb, currentColor 48%, white); }
+.token-value {
+    font: 600 22px SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+}
+.token-label {
+    font-size: 20px;
+    font-weight: 600;
+}
+.token-label path {
+    stroke: currentColor;
+    stroke-width: 1.5;
+}
+
+/* Center the remaining fields in the wide SVG when a header or footer is omitted. */
+#token-plain:checked ~ figure .wide .token-parts { transform: translateX(154px); }
+#token-opaque:checked ~ figure .wide .token-parts { transform: translateX(-184px); }
+
+@media (max-width: 768px) {
+    .token-guide [name="purpose"] + label {
+        width: 50%;
+        margin-bottom: .75rem;
+    }
+    .token-guide [name="format"] + label {
+        flex: 1 1 auto;
+        font-size: .85rem;
+        padding: .55rem .25rem;
+        margin-bottom: .75rem;
+    }
+    .token-art { padding: .5rem; }
+    .token-diagram.wide { display: none; }
+    .token-diagram.narrow {
+        display: block;
+        max-width: 26rem;
+        margin: auto;
+    }
+    .token-value { font-size: 19px; }
+    .token-label { font-size: 17px; }
+    /* One field per row. Trim 82 viewBox units per omitted row. */
+    #token-plain:checked ~ figure .narrow { aspect-ratio: 400 / 250; }
+    #token-opaque:checked ~ figure .narrow { aspect-ratio: 400 / 168; }
+    #token-opaque:checked ~ figure .narrow .token-parts { transform: translateY(-164px); }
+}
+
+.demo-promotion {
+    margin: 1.5rem 0;
+    text-align: center;
+}
+.demo-promotion a {
+    display: inline-flex;
+    align-items: center;
+    gap: .65rem;
+    max-width: 100%;
+    padding: .625rem 1rem;
+    border: 1px solid #155fbe;
+    border-radius: .25rem;
+    background: #eaf1f9;
+    color: #0056b3;
+    font-weight: 500;
+    text-wrap: balance;
+}
+.demo-promotion a::after {
+    content: "→" / "";
+    font-size: 1.25rem;
+    line-height: 1;
+}
+.demo-promotion a:hover,
+.demo-promotion a:focus-visible {
+    background: #155fbe;
+    color: white;
+    text-decoration: none;
+}
+.demo-promotion a:focus-visible {
+    outline: 3px solid #007bff;
+    outline-offset: 2px;
+}

@@ -4,7 +4,14 @@
 {% set NO = "<i class=\"fa fa-close\" style=\"color: red;\" title=\"NO\"></i>" %}
 
 {% block main %}
-    <h1>PASETO</h1>
+    <div class="d-flex flex-wrap align-items-baseline mb-2">
+        <h1 class="mr-3 mb-0">PASETO</h1>
+        <span class="acronym-expansion">
+            <b>P</b>latform-<b>A</b>gnostic <b>Se</b>curity <b>To</b>kens
+        </span>
+    </div>
+
+    {% include "components/front-matter.twig" %}
 
     <p>
         Paseto is everything you love about JOSE (JWT, JWE, JWS) without any of the

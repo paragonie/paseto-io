@@ -1,0 +1,61 @@
+{% set fields = [
+    {name: 'Version', x: 38, width: 80, narrow: 65, visibility: 'with-header'},
+    {name: 'Purpose', x: 190, width: 143, narrow: 108, visibility: 'with-header'},
+    {name: 'Payload', x: 405, width: 276, narrow: 237, visibility: ''},
+    {name: 'Footer', x: 753, width: 235, narrow: 207, visibility: 'with-footer'}
+] %}
+{% for mobile in [false, true] %}
+    {% set depth = mobile ? 10 : 15 %}
+    {% set height = mobile ? 46 : 68 %}
+    <svg class="token-diagram {{ mobile ? 'narrow' : 'wide' }}" role="img"
+         aria-label="Example token with dots separating the fields described below. The payload is shortened."
+         viewBox="{{ mobile ? '0 0 400 332' : '0 0 1040 220' }}" preserveAspectRatio="xMidYMin slice">
+        <g class="token-parts">
+            {% for field in fields %}
+                {% set w = mobile ? field.narrow : field.width %}
+                {% set x = mobile ? 128 : field.x %}
+                {% set y = mobile ? 22 + loop.index0 * 82 : 115 %}
+                <g class="part-{{ field.name|lower }} {{ field.visibility }}" transform="translate({{ x }} {{ y }})">
+                    {% if not loop.first %}
+                        <circle class="separator {{ field.name == 'Payload' ? 'with-header' }}"
+                                cx="{{ mobile ? 12 : -29 }}" cy="{{ mobile ? -23 : 38 }}" r="{{ mobile ? 3.2 : 5 }}"/>
+                    {% endif %}
+                    <g class="token-block" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5">
+                        <path class="top" d="M0 0l{{ depth }} -{{ depth }}h{{ w }}L{{ w }} 0Z"/>
+                        <path class="end" d="M{{ w }} 0l{{ depth }} -{{ depth }}v{{ height }}l-{{ depth }} {{ depth }}Z"/>
+                        <rect width="{{ w }}" height="{{ height }}"/>
+                    </g>
+                    <g class="token-label">
+                        {% if mobile %}
+                            <text x="-116" y="29">{{ field.name }}</text>
+                            <path d="M-36 23H0"/>
+                            <circle cy="23" r="3.5"/>
+                        {% else %}
+                            <text x="{{ w / 2 + 8 }}" y="-67" text-anchor="middle">{{ field.name }}</text>
+                            <path d="M{{ w / 2 + 8 }} -54V-8"/>
+                            <circle cx="{{ w / 2 + 8 }}" cy="-8" r="4"/>
+                        {% endif %}
+                    </g>
+                    <text class="token-value" x="{{ w / 2 }}" y="{{ mobile ? 29 : 42 }}" text-anchor="middle">
+                        {%- if field.name == 'Version' -%}
+                            v4
+                        {%- else -%}
+                            {%- for purpose, example in examples -%}
+                                <tspan class="for-{{ purpose }}">
+                                    {%- if field.name == 'Purpose' -%}
+                                        {{ purpose }}
+                                    {%- elseif field.name == 'Payload' -%}
+                                        <tspan class="with-footer">{{ example.body|slice(0, 10) }}…{{ example.body|slice(-5) }}</tspan>
+                                        <tspan class="without-footer">{{ example.plain|slice(0, 10) }}…{{ example.plain|slice(-5) }}</tspan>
+                                    {%- else -%}
+                                        {{ example.footer }}
+                                    {%- endif -%}
+                                </tspan>
+                            {%- endfor -%}
+                        {%- endif -%}
+                    </text>
+                </g>
+            {% endfor %}
+        </g>
+    </svg>
+{% endfor %}
